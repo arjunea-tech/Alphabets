@@ -209,7 +209,7 @@ class LetterBasketGameState extends State<LetterBasketGame>
     lanes.shuffle(_rng);
 
     // Base falling speed scales smoothly with round index
-    // ... and with the level difficulty (x1.0 easy, x1.3 medium, x1.6 hard)
+    // ... times the game speed factor
     final double baseSpeed =
         (125.0 + (_currentRoundIndex * 7.0)) * widget.content.speedFactor;
 

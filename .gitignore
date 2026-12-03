@@ -95,3 +95,6 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Media/DB export for migration
+frontend/assets/media_export/

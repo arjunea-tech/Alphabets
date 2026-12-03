@@ -28,7 +28,10 @@ import 'letter_train_game.dart';
 class GamesScreen extends StatefulWidget {
   final ProgressService progressService;
 
-  const GamesScreen({super.key, required this.progressService});
+  /// Whether the Games tab is the one currently shown.
+  final bool isVisible;
+
+  const GamesScreen({super.key, required this.progressService, this.isVisible = true});
 
   @override
   State<GamesScreen> createState() => _GamesScreenState();
@@ -68,6 +71,8 @@ class _GamesScreenState extends State<GamesScreen> with SingleTickerProviderStat
           _isLoading = false;
         });
       }
+      // Cached list shows instantly; then pull the latest admin edits.
+      _refreshGamesQuietly();
     } catch (_) {
       if (mounted) {
         setState(() {
@@ -75,6 +80,35 @@ class _GamesScreenState extends State<GamesScreen> with SingleTickerProviderStat
           _isLoading = false;
           _loadFailed = true;
         });
+      }
+    }
+  }
+
+  /// Fetch the latest games from the server without a loading spinner, so
+  /// changes made in the admin panel appear without restarting the app.
+  Future<void> _refreshGamesQuietly() async {
+    try {
+      final games = await DataService.instance.refreshActiveGames();
+      if (mounted) {
+        setState(() {
+          _games = games.where((g) => g.isActive).toList();
+          _loadFailed = false;
+        });
+      }
+    } catch (_) {
+      // Offline: keep showing what we already have.
+    }
+  }
+
+  @override
+  void didUpdateWidget(covariant GamesScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // The tab stays alive in an IndexedStack, so reload each time it is reopened.
+    if (widget.isVisible && !oldWidget.isVisible) {
+      if (_isLoading || _loadFailed) {
+        _loadGames();
+      } else {
+        _refreshGamesQuietly();
       }
     }
   }
@@ -701,12 +735,6 @@ class _GamesScreenState extends State<GamesScreen> with SingleTickerProviderStat
     required bool isDone,
     required bool isUnlocked,
   }) {
-    const difficultyStyles = {
-      'easy': (label: 'Easy', color: Color(0xFF16A34A)),
-      'medium': (label: 'Medium', color: Color(0xFFF59E0B)),
-      'hard': (label: 'Hard', color: Color(0xFFDC2626)),
-    };
-    final diff = difficultyStyles[level.difficulty] ?? difficultyStyles['easy']!;
     final title = level.title.trim().isNotEmpty ? level.title.trim() : 'Level ${index + 1}';
     final subtitle = level.prompt.trim().isNotEmpty ? level.prompt.trim() : level.targets.take(6).join('  ');
 
@@ -759,29 +787,11 @@ class _GamesScreenState extends State<GamesScreen> with SingleTickerProviderStat
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
-                      children: [
-                        Flexible(
-                          child: Text(
-                            title,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900, color: Color(0xFF1E293B)),
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                          decoration: BoxDecoration(
-                            color: diff.color.withValues(alpha: 0.12),
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          child: Text(
-                            diff.label,
-                            style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: diff.color),
-                          ),
-                        ),
-                      ],
+                    Text(
+                      title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900, color: Color(0xFF1E293B)),
                     ),
                     const SizedBox(height: 4),
                     Text(

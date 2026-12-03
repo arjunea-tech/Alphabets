@@ -1,0 +1,859 @@
+[
+ {
+  "id": "game_candy_1",
+  "game_type": "candy",
+  "title": "Alphabet Candy Match",
+  "prompt": "Match 3 colorful letter candies in a row to burst them!",
+  "levels_json": [
+   {
+    "title": "Vowel Candies",
+    "prompt": "Match 3 or more vowel candies to pop them!",
+    "targets": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F"
+    ],
+    "distractors": []
+   },
+   {
+    "title": "Consonant Candies",
+    "prompt": "Match consonant candies to create tasty candy blasts!",
+    "targets": [
+     "G",
+     "H",
+     "I",
+     "J",
+     "K",
+     "L"
+    ],
+    "distractors": []
+   },
+   {
+    "title": "All Alphabets",
+    "prompt": "Match letters from A to Z for higher scores!",
+    "targets": [
+     "M",
+     "N",
+     "O",
+     "P",
+     "Q",
+     "R"
+    ],
+    "distractors": []
+   },
+   {
+    "title": "Mixed Candies",
+    "prompt": "A colorful mix of vowel and consonant candies!",
+    "targets": [
+     "A",
+     "B",
+     "F",
+     "G",
+     "E",
+     "H"
+    ],
+    "distractors": []
+   },
+   {
+    "title": "Speed Challenge (60s)",
+    "prompt": "Score 2500 points before time runs out to win!",
+    "targets": [
+     "A",
+     "B",
+     "C",
+     "F",
+     "H",
+     "I"
+    ],
+    "distractors": []
+   }
+  ],
+  "options_json": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ]
+ },
+ {
+  "id": "game_runner_1",
+  "game_type": "runner",
+  "title": "Alphabet Runner",
+  "prompt": "Run, jump, and collect English letters along the jungle trail!",
+  "levels_json": [
+   {
+    "title": "Sunny Meadow Run",
+    "prompt": "Dash, jump, and collect English letters to cross the Finish Line!",
+    "targets": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "G",
+     "H",
+     "I",
+     "J",
+     "K"
+    ],
+    "distractors": []
+   }
+  ],
+  "options_json": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ]
+ },
+ {
+  "id": "game_balloon_1",
+  "game_type": "balloon",
+  "title": "Balloon Word Pop",
+  "prompt": "Tap and pop the floating balloons that have the target letter or word!",
+  "levels_json": [
+   {
+    "title": "VOWELS CHALLENGE",
+    "prompt": "POP ONLY VOWEL LETTERS: A, E, I, O, U",
+    "targets": [
+     "A",
+     "E",
+     "I",
+     "O",
+     "U"
+    ],
+    "distractors": [
+     "B",
+     "C",
+     "D",
+     "F",
+     "G",
+     "H",
+     "J",
+     "K",
+     "L",
+     "M",
+     "N",
+     "P",
+     "R",
+     "S",
+     "T"
+    ]
+   },
+   {
+    "title": "LETTERS A TO F",
+    "prompt": "POP LETTERS FROM A TO F: A, B, C, D, E, F",
+    "targets": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F"
+    ],
+    "distractors": [
+     "M",
+     "N",
+     "P",
+     "Q",
+     "R",
+     "S",
+     "T",
+     "W",
+     "X",
+     "Y",
+     "Z"
+    ]
+   },
+   {
+    "title": "ANIMAL EXPLORER",
+    "prompt": "POP ANIMAL WORDS: CAT, DOG, FOX, COW, PIG",
+    "targets": [
+     "Cat",
+     "Dog",
+     "Fox",
+     "Cow",
+     "Pig",
+     "Bat"
+    ],
+    "distractors": [
+     "Car",
+     "Pen",
+     "Cup",
+     "Hat",
+     "Sun",
+     "Bag",
+     "Bed",
+     "Box"
+    ]
+   },
+   {
+    "title": "CONSONANTS CHALLENGE",
+    "prompt": "POP CONSONANTS: B, D, G, M, P, S, T",
+    "targets": [
+     "B",
+     "D",
+     "G",
+     "M",
+     "P",
+     "S",
+     "T"
+    ],
+    "distractors": [
+     "A",
+     "E",
+     "I",
+     "O",
+     "U"
+    ]
+   },
+   {
+    "title": "RAINBOW COLOR WORDS",
+    "prompt": "POP COLOR WORDS: RED, BLUE, PINK, GOLD",
+    "targets": [
+     "Red",
+     "Blue",
+     "Pink",
+     "Gold",
+     "Cyan"
+    ],
+    "distractors": [
+     "Run",
+     "Hop",
+     "Top",
+     "Key",
+     "Pot",
+     "Fan",
+     "Net",
+     "Pan"
+    ]
+   }
+  ],
+  "options_json": [
+   "A",
+   "E",
+   "I",
+   "O",
+   "U"
+  ]
+ },
+ {
+  "id": "game_flappy_1",
+  "game_type": "flappy",
+  "title": "Flappy Word",
+  "prompt": "Flap your wings and fly through the correct cloud letter gates!",
+  "levels_json": [
+   {
+    "title": "Vowel Gate — All — All — All — All — All",
+    "prompt": "Fly to the VOWEL Letter:",
+    "targets": [
+     "E",
+     "A",
+     "I",
+     "O",
+     "U"
+    ],
+    "difficulty": "easy",
+    "distractors": [
+     "K",
+     "H",
+     "L",
+     "S",
+     "B"
+    ]
+   }
+  ],
+  "options_json": [
+   "E",
+   "A",
+   "I",
+   "O",
+   "U"
+  ]
+ },
+ {
+  "id": "game_ninja_1",
+  "game_type": "ninja",
+  "title": "Word Ninja",
+  "prompt": "Swipe your katana to slice the flying letter fruits in half!",
+  "levels_json": [
+   {
+    "title": "VOWEL LETTERS",
+    "prompt": "Slice only VOWEL letters (A, E, I, O, U)!",
+    "targets": [
+     "A",
+     "E",
+     "I",
+     "O",
+     "U"
+    ],
+    "distractors": [
+     "B",
+     "C",
+     "D",
+     "F",
+     "G",
+     "H",
+     "J",
+     "K",
+     "M"
+    ]
+   },
+   {
+    "title": "LETTERS A TO G",
+    "prompt": "Slice only letters from A to G!",
+    "targets": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "G"
+    ],
+    "distractors": [
+     "P",
+     "Q",
+     "R",
+     "S",
+     "T",
+     "U",
+     "V",
+     "W",
+     "Z"
+    ]
+   },
+   {
+    "title": "ANIMAL WORDS",
+    "prompt": "Slice only ANIMAL Words!",
+    "targets": [
+     "Lion",
+     "Cat",
+     "Dog",
+     "Bear",
+     "Fox",
+     "Duck"
+    ],
+    "distractors": [
+     "Cup",
+     "Car",
+     "Pen",
+     "Hat",
+     "Sun",
+     "Box"
+    ]
+   },
+   {
+    "title": "CONSONANT LETTERS",
+    "prompt": "Slice only CONSONANT letters!",
+    "targets": [
+     "B",
+     "D",
+     "M",
+     "N",
+     "P",
+     "R",
+     "S",
+     "T",
+     "W"
+    ],
+    "distractors": [
+     "A",
+     "E",
+     "I",
+     "O",
+     "U"
+    ]
+   },
+   {
+    "title": "FRUIT & FOOD WORDS",
+    "prompt": "Slice only FOOD Words!",
+    "targets": [
+     "Apple",
+     "Mango",
+     "Bread",
+     "Cake",
+     "Egg",
+     "Milk"
+    ],
+    "distractors": [
+     "Moon",
+     "Star",
+     "Bell",
+     "Desk",
+     "Road",
+     "Rock"
+    ]
+   }
+  ],
+  "options_json": [
+   "A",
+   "E",
+   "I",
+   "O",
+   "U"
+  ]
+ },
+ {
+  "id": "game_racing_1",
+  "game_type": "racing",
+  "title": "Car Racing (Vowels)",
+  "prompt": "Listen to the sound and steer your race car through the correct vowel!",
+  "levels_json": [
+   {
+    "title": "Alphabet Race",
+    "prompt": "Drive through the target letter!",
+    "targets": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "G",
+     "H",
+     "I",
+     "J",
+     "K",
+     "L",
+     "M",
+     "N",
+     "O",
+     "P",
+     "Q",
+     "R",
+     "S",
+     "T",
+     "U",
+     "V",
+     "W",
+     "X",
+     "Y",
+     "Z"
+    ],
+    "distractors": []
+   }
+  ],
+  "options_json": [
+   "A",
+   "E",
+   "I",
+   "O",
+   "U"
+  ]
+ },
+ {
+  "id": "game_fishing_1",
+  "game_type": "fishing",
+  "title": "Letter Fishing",
+  "prompt": "Tap and catch the swimming fish carrying the target letter!",
+  "levels_json": [
+   {
+    "title": "Alphabet Pond",
+    "prompt": "Catch the fish with the target letter!",
+    "targets": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "G",
+     "H",
+     "I",
+     "J",
+     "K",
+     "L",
+     "M",
+     "N",
+     "O",
+     "P",
+     "Q",
+     "R",
+     "S",
+     "T",
+     "U",
+     "V",
+     "W",
+     "X",
+     "Y",
+     "Z"
+    ],
+    "distractors": []
+   }
+  ],
+  "options_json": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ]
+ },
+ {
+  "id": "game_basket_1",
+  "game_type": "basket",
+  "title": "Letter Basket (Vowels)",
+  "prompt": "Catch the falling vowel letters into your basket!",
+  "levels_json": [
+   {
+    "title": "Vowel Basket",
+    "prompt": "Catch the target vowel!",
+    "targets": [
+     "A",
+     "E",
+     "I",
+     "O",
+     "U"
+    ],
+    "distractors": [
+     "B",
+     "C",
+     "D",
+     "F",
+     "G",
+     "H",
+     "J",
+     "K",
+     "L",
+     "M",
+     "N",
+     "P",
+     "Q",
+     "R",
+     "S",
+     "T",
+     "V",
+     "W",
+     "X",
+     "Y",
+     "Z"
+    ]
+   }
+  ],
+  "options_json": [
+   "A",
+   "E",
+   "I",
+   "O",
+   "U"
+  ]
+ },
+ {
+  "id": "game_basket_2",
+  "game_type": "basket",
+  "title": "Letter Basket (Consonants)",
+  "prompt": "Catch the falling consonant letters into your magical basket!",
+  "levels_json": [
+   {
+    "title": "Consonant Basket",
+    "prompt": "Catch the target consonant!",
+    "targets": [
+     "B",
+     "C",
+     "D",
+     "F",
+     "G",
+     "H",
+     "J",
+     "K",
+     "L",
+     "M",
+     "N",
+     "P",
+     "Q",
+     "R",
+     "S",
+     "T",
+     "V",
+     "W",
+     "X",
+     "Y",
+     "Z"
+    ],
+    "distractors": [
+     "A",
+     "E",
+     "I",
+     "O",
+     "U"
+    ]
+   }
+  ],
+  "options_json": [
+   "B",
+   "C",
+   "D",
+   "F",
+   "G"
+  ]
+ },
+ {
+  "id": "game_puzzle_1",
+  "game_type": "puzzle",
+  "title": "Word Puzzle",
+  "prompt": "Select the missing starting letter to complete the word!",
+  "levels_json": [
+   {
+    "title": "3-Letter Words",
+    "prompt": "Spell the word!",
+    "targets": [
+     "CAT",
+     "DOG",
+     "SUN",
+     "HAT",
+     "CAR",
+     "FOX"
+    ],
+    "distractors": []
+   },
+   {
+    "title": "4-Letter Words",
+    "prompt": "Spell the word!",
+    "targets": [
+     "BALL",
+     "FISH",
+     "BIRD",
+     "STAR",
+     "LION",
+     "TREE"
+    ],
+    "distractors": []
+   },
+   {
+    "title": "5-Letter Words",
+    "prompt": "Spell the word!",
+    "targets": [
+     "APPLE",
+     "ZEBRA",
+     "TIGER",
+     "TRAIN"
+    ],
+    "distractors": []
+   }
+  ],
+  "options_json": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ]
+ },
+ {
+  "id": "game_whack_1",
+  "game_type": "whack",
+  "title": "Letter Whack-a-Mole",
+  "prompt": "Bonk the mole holding the right letter!",
+  "levels_json": [
+   {
+    "title": "Vowel Moles",
+    "prompt": "Bonk the vowel mole!",
+    "targets": [
+     "A",
+     "E",
+     "I",
+     "O",
+     "U"
+    ],
+    "difficulty": "easy",
+    "distractors": [
+     "B",
+     "C",
+     "D",
+     "F",
+     "G"
+    ]
+   },
+   {
+    "title": "Consonant Moles",
+    "prompt": "Bonk the consonant mole!",
+    "targets": [
+     "B",
+     "D",
+     "M",
+     "P",
+     "S",
+     "T"
+    ],
+    "difficulty": "medium",
+    "distractors": [
+     "A",
+     "E",
+     "I",
+     "O",
+     "U"
+    ]
+   },
+   {
+    "title": "Tricky Twins",
+    "prompt": "Look closely — these letters look alike!",
+    "targets": [
+     "B",
+     "D",
+     "P",
+     "Q"
+    ],
+    "difficulty": "hard",
+    "distractors": [
+     "B",
+     "D",
+     "P",
+     "Q",
+     "R"
+    ]
+   }
+  ],
+  "options_json": [
+   "A",
+   "E",
+   "I",
+   "O",
+   "U"
+  ]
+ },
+ {
+  "id": "game_space_1",
+  "game_type": "space",
+  "title": "Space Letter Shooter",
+  "prompt": "Fly your rocket and shoot the right letter asteroid!",
+  "levels_json": [
+   {
+    "title": "A to F",
+    "prompt": "Shoot the letter asteroid!",
+    "targets": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F"
+    ],
+    "difficulty": "easy",
+    "distractors": [
+     "G",
+     "H",
+     "J",
+     "K"
+    ]
+   },
+   {
+    "title": "G to M",
+    "prompt": "Shoot the letter asteroid!",
+    "targets": [
+     "G",
+     "H",
+     "I",
+     "J",
+     "K",
+     "L",
+     "M"
+    ],
+    "difficulty": "medium",
+    "distractors": [
+     "N",
+     "P",
+     "R",
+     "T"
+    ]
+   },
+   {
+    "title": "N to Z",
+    "prompt": "Shoot the letter asteroid!",
+    "targets": [
+     "N",
+     "O",
+     "P",
+     "R",
+     "S",
+     "T",
+     "W",
+     "Z"
+    ],
+    "difficulty": "hard",
+    "distractors": [
+     "A",
+     "C",
+     "E",
+     "M"
+    ]
+   }
+  ],
+  "options_json": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ]
+ },
+ {
+  "id": "game_train_1",
+  "game_type": "train",
+  "title": "Letter Train",
+  "prompt": "Which letter wagon is missing? Fill the train!",
+  "levels_json": [
+   {
+    "title": "A to H",
+    "prompt": "Find the missing letter wagon!",
+    "targets": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "G",
+     "H"
+    ],
+    "difficulty": "easy",
+    "distractors": []
+   },
+   {
+    "title": "3-Letter Words",
+    "prompt": "Which letter is missing in the word?",
+    "targets": [
+     "CAT",
+     "DOG",
+     "SUN",
+     "BUS",
+     "CUP",
+     "HAT",
+     "PIG",
+     "COW"
+    ],
+    "difficulty": "medium",
+    "distractors": []
+   },
+   {
+    "title": "4-Letter Words",
+    "prompt": "Which letter is missing in the word?",
+    "targets": [
+     "BALL",
+     "FISH",
+     "CAKE",
+     "DUCK",
+     "FROG",
+     "STAR",
+     "TREE",
+     "BOOK"
+    ],
+    "difficulty": "hard",
+    "distractors": []
+   }
+  ],
+  "options_json": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "H"
+  ]
+ }
+]

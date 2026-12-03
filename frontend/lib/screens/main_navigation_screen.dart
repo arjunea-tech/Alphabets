@@ -55,7 +55,10 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
         onTabSelect: _onTabSelected,
       ),
       LearningScreen(progressService: widget.progressService),
-      GamesScreen(progressService: widget.progressService),
+      GamesScreen(
+        progressService: widget.progressService,
+        isVisible: _selectedIndex == 2,
+      ),
       VideosScreen(progressService: widget.progressService),
       QuizScreen(progressService: widget.progressService),
     ];

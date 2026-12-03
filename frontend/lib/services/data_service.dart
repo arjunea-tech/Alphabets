@@ -252,12 +252,18 @@ class ApiDataRepository implements IDataRepository {
 
   void clearGamesCache() => _forget('games');
 
+  Future<List<GameItem>> _loadGames() async {
+    final data = await _getData('/games') as List;
+    return data.map((item) => GameItem.fromJson(item as Map<String, dynamic>)).toList();
+  }
+
   /// Admin-managed games. Throws when the server can't be reached and nothing is cached.
   @override
-  Future<List<GameItem>> getActiveGames() => _cached('games', () async {
-        final data = await _getData('/games') as List;
-        return data.map((item) => GameItem.fromJson(item as Map<String, dynamic>)).toList();
-      });
+  Future<List<GameItem>> getActiveGames() => _cached('games', _loadGames);
+
+  /// Always fetches games from the server (updating the cache), so admin edits
+  /// show up right away. The old cache is kept if the request fails.
+  Future<List<GameItem>> refreshActiveGames() => _refresh('games', _loadGames);
 
   /// Admin-managed quizzes. Throws when the server can't be reached and nothing is cached.
   @override
@@ -353,6 +359,13 @@ class DataService {
     if (_repo is ApiDataRepository) {
       (_repo as ApiDataRepository).clearGamesCache();
     }
+  }
+
+  /// Fresh games straight from the server (falls back to [getActiveGames] offline repo).
+  Future<List<GameItem>> refreshActiveGames() {
+    final repo = _repo;
+    if (repo is ApiDataRepository) return repo.refreshActiveGames();
+    return repo.getActiveGames();
   }
 
   void invalidateCache() {

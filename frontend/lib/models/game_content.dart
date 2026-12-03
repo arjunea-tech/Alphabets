@@ -27,9 +27,8 @@ class GameContent {
       : levels = [game.playableLevels[index]],
         levelIndex = index;
 
-  /// Speed multiplier from the level's difficulty (1.0 easy, 1.3 medium,
-  /// 1.6 hard). 1.0 when several levels are played together.
-  double get speedFactor => levelIndex == null ? 1.0 : levels.first.speedFactor;
+  /// Speed multiplier for moving items. Every level plays at the same normal speed.
+  double get speedFactor => 1.0;
 
   /// Every picked level asks this many questions (rounds / gates / pops /
   /// correct cuts) before it is complete — the same in every game.

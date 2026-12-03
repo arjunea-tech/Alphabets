@@ -361,7 +361,7 @@ class _BalloonPopGameState extends State<BalloonPopGame>
     // Slower upward speed: 52..82 px/sec (calm, kid-friendly)
     final double vy =
         (52.0 + _random.nextDouble() * 30.0) *
-        widget.content.speedFactor; // faster on medium/hard levels
+        widget.content.speedFactor;
     final double x =
         radius + 20.0 + _random.nextDouble() * (w - (radius * 2 + 40.0));
     final double y = initialY ?? (h + radius + 15.0);

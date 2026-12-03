@@ -219,7 +219,7 @@ class _FruitCutterGameState extends State<FruitCutterGame>
         // Longer gap between waves to match the slower flight.
         _timeUntilNextSpawn =
             (2.2 + _rng.nextDouble() * 1.2) /
-            _speedFactor; // more fruits on medium/hard
+            _speedFactor;
       }
     }
 

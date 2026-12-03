@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { gamesApi } from '../api/games';
-import { GameItem, GameLevel, LevelDifficulty } from '../types';
+import { GameItem, GameLevel } from '../types';
 import { Modal } from '../components/common/Modal';
 import { FileUpload } from '../components/common/FileUpload';
 import { useLanguage } from '../context/LanguageContext';
-import { Plus, Edit2, Trash2, Loader2, Gamepad2, X } from 'lucide-react';
+import { Plus, Edit2, Trash2, Loader2, Gamepad2 } from 'lucide-react';
 import { resolveMediaUrl } from '../api/client';
 
 const GAME_TYPE_LABELS: Record<string, { label: string; shortLabel: string; color: string; bg: string }> = {
@@ -45,18 +45,7 @@ interface LevelDraft {
   prompt: string;
   targets: string;
   distractors: string;
-  difficulty: LevelDifficulty;
 }
-
-const DIFFICULTY_OPTIONS: { value: LevelDifficulty; label: string }[] = [
-  { value: 'easy', label: '🟢 Easy — slow' },
-  { value: 'medium', label: '🟡 Medium — faster' },
-  { value: 'hard', label: '🔴 Hard — fastest' },
-];
-
-/** Default difficulty by position: Level 1 easy, Level 2 medium, Level 3+ hard. */
-const difficultyForIndex = (idx: number): LevelDifficulty =>
-  idx <= 0 ? 'easy' : idx === 1 ? 'medium' : 'hard';
 
 const splitList = (v: string) =>
   v
@@ -69,21 +58,19 @@ const emptyLevel = (idx = 0): LevelDraft => ({
   prompt: '',
   targets: '',
   distractors: '',
-  difficulty: difficultyForIndex(idx),
 });
 
-/** New games start with 3 levels (easy → medium → hard). */
+/** New games start with 3 levels. */
 const DEFAULT_LEVEL_COUNT = 3;
 const defaultLevels = () => Array.from({ length: DEFAULT_LEVEL_COUNT }, (_, i) => emptyLevel(i));
 
 const toDrafts = (game: Partial<GameItem>): LevelDraft[] => {
   if (Array.isArray(game.levels) && game.levels.length > 0) {
-    return game.levels.map((l, i) => ({
+    return game.levels.map((l) => ({
       title: l.title || '',
       prompt: l.prompt || '',
       targets: (l.targets || []).join(', '),
       distractors: (l.distractors || []).join(', '),
-      difficulty: l.difficulty || difficultyForIndex(i),
     }));
   }
   if (Array.isArray(game.options) && game.options.length > 0) {
@@ -93,7 +80,6 @@ const toDrafts = (game: Partial<GameItem>): LevelDraft[] => {
         prompt: game.prompt || '',
         targets: game.options.join(', '),
         distractors: '',
-        difficulty: 'easy',
       },
     ];
   }
@@ -188,7 +174,6 @@ export const GamesPage: React.FC = () => {
         prompt: l.prompt.trim(),
         targets: splitList(l.targets),
         distractors: splitList(l.distractors),
-        difficulty: l.difficulty,
       }))
       .filter((l) => l.targets.length > 0);
 
@@ -284,8 +269,6 @@ export const GamesPage: React.FC = () => {
               <th>{t('games.title')}</th>
               <th>{t('games.prompt')}</th>
               <th>Levels</th>
-              <th>Content (Level 1)</th>
-              <th>{t('games.starsReward')}</th>
               <th>Status (Click to Toggle)</th>
               <th style={{ textAlign: 'right' }}>{t('games.actions')}</th>
             </tr>
@@ -293,13 +276,13 @@ export const GamesPage: React.FC = () => {
           <tbody>
             {loading ? (
               <tr>
-                <td colSpan={10} style={{ textAlign: 'center', padding: '32px' }}>
+                <td colSpan={8} style={{ textAlign: 'center', padding: '32px' }}>
                   <Loader2 className="spin" size={24} style={{ margin: '0 auto', color: 'var(--primary)' }} />
                 </td>
               </tr>
             ) : filteredGames.length === 0 ? (
               <tr>
-                <td colSpan={10} style={{ textAlign: 'center', padding: '32px', color: 'var(--text-muted)' }}>
+                <td colSpan={8} style={{ textAlign: 'center', padding: '32px', color: 'var(--text-muted)' }}>
                   {t('common.noData')}
                 </td>
               </tr>
@@ -373,25 +356,6 @@ export const GamesPage: React.FC = () => {
                     </td>
                     <td style={{ fontSize: '14px', maxWidth: '220px' }}>{g.prompt}</td>
                     <td style={{ fontWeight: 700 }}>{g.levels?.length || 0}</td>
-                    <td>
-                      <div style={{ display: 'flex', gap: '4px', flexWrap: 'wrap', maxWidth: '260px' }}>
-                        {(g.levels?.[0]?.targets || g.options || []).slice(0, 8).map((opt, i) => (
-                          <span
-                            key={i}
-                            style={{
-                              padding: '2px 8px',
-                              background: '#DCFCE7',
-                              border: '1px solid #86EFAC',
-                              borderRadius: '4px',
-                              fontSize: '12px',
-                            }}
-                          >
-                            {opt}
-                          </span>
-                        ))}
-                      </div>
-                    </td>
-                    <td style={{ color: '#EAB308', fontWeight: 700 }}>⭐ +{g.stars_reward}</td>
                     <td>
                       <button
                         type="button"
@@ -545,15 +509,21 @@ export const GamesPage: React.FC = () => {
                     {levels.length > 1 && (
                       <button
                         type="button"
-                        className="btn btn-danger btn-icon"
-                        title="Remove level"
-                        onClick={() => setLevels(levels.filter((_, i) => i !== idx))}
+                        className="btn btn-danger btn-sm"
+                        title="Delete this level"
+                        onClick={() => {
+                          const name = lvl.title.trim() || `Level ${idx + 1}`;
+                          if (window.confirm(`Delete "${name}"? Click Save to keep this change.`)) {
+                            setLevels(levels.filter((_, i) => i !== idx));
+                          }
+                        }}
                       >
-                        <X size={14} />
+                        <Trash2 size={14} />
+                        <span>Delete</span>
                       </button>
                     )}
                   </div>
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '8px' }}>
+                  <div style={{ marginBottom: '8px' }}>
                     <input
                       type="text"
                       className="form-control"
@@ -561,18 +531,6 @@ export const GamesPage: React.FC = () => {
                       value={lvl.title}
                       onChange={(e) => update({ title: e.target.value })}
                     />
-                    <select
-                      className="form-control"
-                      title="Difficulty — controls how fast the game plays"
-                      value={lvl.difficulty}
-                      onChange={(e) => update({ difficulty: e.target.value as LevelDifficulty })}
-                    >
-                      {DIFFICULTY_OPTIONS.map((o) => (
-                        <option key={o.value} value={o.value}>
-                          {o.label}
-                        </option>
-                      ))}
-                    </select>
                   </div>
                   <div style={{ marginBottom: '8px' }}>
                     <input

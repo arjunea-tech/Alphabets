@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
 
 interface ModalProps {
@@ -32,10 +32,23 @@ export const Modal: React.FC<ModalProps> = ({
     };
   }, [isOpen, onClose]);
 
+  // Track where the press started, so drag-selecting text inside the modal and
+  // releasing the mouse over the backdrop doesn't close it.
+  const pressStartedOnOverlay = useRef(false);
+
   if (!isOpen) return null;
 
   return (
-    <div className="modal-overlay" onClick={onClose}>
+    <div
+      className="modal-overlay"
+      onMouseDown={(e) => {
+        pressStartedOnOverlay.current = e.target === e.currentTarget;
+      }}
+      onClick={(e) => {
+        if (pressStartedOnOverlay.current && e.target === e.currentTarget) onClose();
+        pressStartedOnOverlay.current = false;
+      }}
+    >
       <div
         className="modal-card"
         style={{ maxWidth }}
