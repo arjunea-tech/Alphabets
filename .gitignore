@@ -98,3 +98,6 @@ app.*.map.json
 
 # Media/DB export for migration
 frontend/assets/media_export/
+
+# uv tool binaries (install uv globally instead)
+ai_model/*.exe

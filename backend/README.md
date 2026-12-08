@@ -127,7 +127,7 @@ npm install
    DB_PORT=3306
    DB_USER=root
    DB_PASSWORD=your_mysql_password
-   DB_NAME=agaram_db
+   DB_NAME=alphabets
    ```
 
 ---
@@ -146,7 +146,6 @@ npm install
 | `DB_NAME` | `agaram_db` | MySQL database name |
 | `JWT_SECRET` | `agaram_super_secret...` | Secret key for signing JWT tokens |
 | `JWT_EXPIRES_IN`| `7d` | Token validity duration |
-| `UPLOAD_PATH` | `uploads` | Folder for storing file uploads |
 | `MAX_FILE_SIZE_MB`| `50` | Maximum file upload size limit (MB) |
 | `CORS_ORIGIN` | `*` | Allowed CORS origins (comma-separated or `*`) |
 

@@ -58,6 +58,43 @@ class AuthService extends ChangeNotifier {
     }
   }
 
+  /// Re-fetch the logged-in user's profile from the server (GET /users/me),
+  /// so changes made in the admin panel (e.g. a renamed child) reach the app.
+  /// Returns the fresh user, or null if offline / not logged in / request failed.
+  Future<AuthUserModel?> refreshProfile() async {
+    if (!isAuthenticated) return null;
+
+    for (final base in ApiConfig.candidateBaseUrls) {
+      try {
+        final res = await http.get(
+          Uri.parse('$base/users/me'),
+          headers: {'Authorization': 'Bearer $_token'},
+        ).timeout(const Duration(seconds: 10));
+
+        ApiConfig.setWorkingBaseUrl(base);
+        if (res.statusCode == 401 || res.statusCode == 404) {
+          // Token expired, issued by another server, or the user was deleted:
+          // sign out so the login screen shows instead of a stale name.
+          await logout();
+          return null;
+        }
+        if (res.statusCode != 200) return null;
+
+        final body = jsonDecode(res.body) as Map<String, dynamic>;
+        final data = body['data'];
+        if (data is! Map<String, dynamic>) return null;
+
+        final user = AuthUserModel.fromJson(data, token: _token);
+        await _persistSession(_token!, user);
+        notifyListeners();
+        return user;
+      } catch (e) {
+        continue;
+      }
+    }
+    return null;
+  }
+
   /// Register a new user
   Future<AuthResult> register({
     required String name,

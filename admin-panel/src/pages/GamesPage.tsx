@@ -161,10 +161,36 @@ export const GamesPage: React.FC = () => {
     }
   };
 
+  /** Removes a level at once — no confirm. For a saved game it is also saved to the server right away. */
+  const handleDeleteLevel = async (idx: number) => {
+    const remaining = levels.filter((_, i) => i !== idx);
+    setLevels(remaining);
+    if (!currentGame?.id) return; // new game: removed from the form, saved with the game
+
+    const parsed: GameLevel[] = remaining
+      .map((l) => ({
+        title: l.title.trim(),
+        prompt: l.prompt.trim(),
+        targets: splitList(l.targets),
+        distractors: splitList(l.distractors),
+      }))
+      .filter((l) => l.targets.length > 0);
+    if (parsed.length === 0) return;
+
+    const gameId = currentGame.id;
+    try {
+      await gamesApi.update(gameId, { levels: parsed, options: parsed[0].targets, correct_index: 0 });
+      setGames((prev) => prev.map((g) => (g.id === gameId ? { ...g, levels: parsed } : g)));
+    } catch (err: any) {
+      setLevels(levels); // put it back if the server refused
+      alert(err.response?.data?.message || 'Delete level failed');
+    }
+  };
+
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!currentGame?.title || !currentGame?.prompt) {
-      alert('Title and prompt are required');
+      alert('Title and QS are required');
       return;
     }
 
@@ -511,12 +537,7 @@ export const GamesPage: React.FC = () => {
                         type="button"
                         className="btn btn-danger btn-sm"
                         title="Delete this level"
-                        onClick={() => {
-                          const name = lvl.title.trim() || `Level ${idx + 1}`;
-                          if (window.confirm(`Delete "${name}"? Click Save to keep this change.`)) {
-                            setLevels(levels.filter((_, i) => i !== idx));
-                          }
-                        }}
+                        onClick={() => handleDeleteLevel(idx)}
                       >
                         <Trash2 size={14} />
                         <span>Delete</span>
@@ -536,7 +557,7 @@ export const GamesPage: React.FC = () => {
                     <input
                       type="text"
                       className="form-control"
-                      placeholder="Instruction for the child, e.g. Pop only vowels!"
+                      placeholder="QS for the child, e.g. Pop only vowels!"
                       value={lvl.prompt}
                       onChange={(e) => update({ prompt: e.target.value })}
                     />

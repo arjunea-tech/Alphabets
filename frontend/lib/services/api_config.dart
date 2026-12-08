@@ -14,7 +14,7 @@ class ApiConfig {
   /// To test against a backend running on your PC instead of the live server:
   ///   Phone on the same Wi-Fi: flutter run --dart-define=API_BASE_URL=http://192.168.1.46:5001/api/v1
   ///   Android emulator:        flutter run --dart-define=API_BASE_URL=http://10.0.2.2:5001/api/v1
-   /// Web / desktop:           flutter run --dart-define=API_BASE_URL=http://localhost:5102/api/v1
+  ///   Web / desktop:         flutter run --dart-define=API_BASE_URL=http://localhost:5102/api/v1
   static const String _envBaseUrl = String.fromEnvironment('API_BASE_URL');
 
   /// Backend URLs to try, in order.
@@ -25,6 +25,11 @@ class ApiConfig {
     if (_envBaseUrl.isNotEmpty) return [_envBaseUrl];
     if (_discoveredBaseUrl != null && _discoveredBaseUrl!.isNotEmpty) {
       return [_discoveredBaseUrl!];
+    }
+    // Web debug run on this PC (flutter run -d chrome): use the local backend,
+    // the same one the local admin panel edits. Falls back to production.
+    if (kIsWeb && kDebugMode) {
+      return ['http://localhost:5102/api/v1', productionBaseUrl];
     }
     return [
       productionBaseUrl, // Production Live Server First so mobile phones on 4G/Wi-Fi connect seamlessly
@@ -42,10 +47,7 @@ class ApiConfig {
     if (_discoveredBaseUrl != null && _discoveredBaseUrl!.isNotEmpty) {
       return _discoveredBaseUrl!;
     }
-    if (kReleaseMode) {
-      return productionBaseUrl;
-    }
-    return productionBaseUrl;
+    return candidateBaseUrls.first;
   }
 
   /// Local backend address as seen from the device running the app.

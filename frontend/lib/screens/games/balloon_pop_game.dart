@@ -152,10 +152,17 @@ class _BalloonPopGameState extends State<BalloonPopGame>
   int _score = 0;
   int _lives = 5;
   int _currentMissionIndex = 0;
-  int _missionPops = 0;
-  // A picked level asks the same 5 questions as every other game.
-  int get _popsPerMission =>
-      widget.content.isLevelMode ? GameContent.questionsPerLevel : 4;
+
+  /// The mission's distinct targets (case-insensitive). A mission ends only
+  /// when every one of them has been popped at least once.
+  Set<String> _targetKeys(_BalloonMission m) =>
+      m.targets.map((t) => t.toUpperCase()).toSet();
+
+  int get _popsPerMission => _targetKeys(_missions[_currentMissionIndex]).length;
+
+  int get _targetsPopped => _poppedTargetsThisMission
+      .intersection(_targetKeys(_missions[_currentMissionIndex]))
+      .length;
   String _gameState = 'playing'; // 'playing', 'victory', 'gameover'
   bool _showQ = true; // question popup visible (game paused)
   bool _soundEnabled = true;
@@ -221,7 +228,6 @@ class _BalloonPopGameState extends State<BalloonPopGame>
       _score = 0;
       _lives = 5;
       _currentMissionIndex = 0;
-      _missionPops = 0;
       _showQ = true;
       _gameState = 'playing';
       _balloons.clear();
@@ -351,8 +357,13 @@ class _BalloonPopGameState extends State<BalloonPopGame>
     final mission = _missions[_currentMissionIndex];
     final bool isTarget =
         mission.distractors.isEmpty || _random.nextDouble() < 0.65;
+    // Target balloons carry only targets not popped yet, so every target shows up.
+    final remaining = mission.targets
+        .where((t) => !_poppedTargetsThisMission.contains(t.toUpperCase()))
+        .toList();
+    final targetPool = remaining.isNotEmpty ? remaining : mission.targets;
     final String text = isTarget
-        ? mission.targets[_random.nextInt(mission.targets.length)]
+        ? targetPool[_random.nextInt(targetPool.length)]
         : mission.distractors[_random.nextInt(mission.distractors.length)];
 
     final color = _balloonPalette[_random.nextInt(_balloonPalette.length)];
@@ -423,7 +434,6 @@ class _BalloonPopGameState extends State<BalloonPopGame>
     if (b.isTarget) {
       // CORRECT TARGET HIT!
       _score += 100;
-      _missionPops++;
       _poppedTargetsThisMission.add(b.text.toUpperCase());
       widget.progressService.addStars(1);
 
@@ -448,7 +458,7 @@ class _BalloonPopGameState extends State<BalloonPopGame>
         ),
       );
 
-      if (_missionPops >= _popsPerMission) {
+      if (_targetsPopped >= _popsPerMission) {
         _advanceToNextMission();
       }
     } else {
@@ -510,7 +520,6 @@ class _BalloonPopGameState extends State<BalloonPopGame>
       setState(() {
         _currentMissionIndex++;
         _showQ = true; // new mission → show its question first
-        _missionPops = 0;
         _poppedTargetsThisMission.clear();
         _balloons.clear();
       });
@@ -888,7 +897,7 @@ class _BalloonPopGameState extends State<BalloonPopGame>
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text(
-                'Progress: $_missionPops / $_popsPerMission Popped',
+                'Progress: $_targetsPopped / $_popsPerMission Popped',
                 style: const TextStyle(
                   color: Colors.white70,
                   fontSize: 11,
@@ -897,7 +906,7 @@ class _BalloonPopGameState extends State<BalloonPopGame>
               ),
               const SizedBox(width: 8),
               ...List.generate(_popsPerMission, (i) {
-                final isDone = i < _missionPops;
+                final isDone = i < _targetsPopped;
                 return Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 2),
                   child: Icon(

@@ -22,7 +22,6 @@ const config = {
     expiresIn: process.env.JWT_EXPIRES_IN || '7d',
   },
   uploads: {
-    path: process.env.UPLOAD_PATH || 'uploads',
     maxSizeMB: parseInt(process.env.MAX_FILE_SIZE_MB, 10) || 50,
   },
   cors: {

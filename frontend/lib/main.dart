@@ -52,6 +52,17 @@ void main() async {
         avatarIndex: progressService.avatarIndex,
       );
     }
+
+    // Pull the latest profile from the server so a name changed in the
+    // admin panel replaces the one cached at login. Runs in the background.
+    unawaited(authService.refreshProfile().then((fresh) {
+      if (fresh != null && fresh.name.isNotEmpty) {
+        progressService.updateProfile(
+          name: fresh.name,
+          avatarIndex: progressService.avatarIndex,
+        );
+      }
+    }));
   }
 
   runApp(AgaramApp(
@@ -129,7 +140,7 @@ class _AgaramAppState extends State<AgaramApp> {
     final auth = widget.authService ?? AuthService();
 
     return ListenableBuilder(
-      listenable: LanguageService.instance,
+      listenable: Listenable.merge([LanguageService.instance, auth]),
       builder: (context, _) {
         final lang = LanguageService.instance;
 
